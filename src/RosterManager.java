@@ -122,9 +122,9 @@ public class RosterManager {
         // Return the student if found, or null if not found
 
         // YOUR CODE HERE:
-        for (int i = 0; i < roster.size(); i++) {
-            if (roster.get(i).getId() == id) {
-                return roster.get(i);
+        for (Student student : roster) {
+            if (student.getId() == id) {
+                return student;
             }
         }
 
@@ -179,8 +179,8 @@ public class RosterManager {
 
         // TODO: Loop through roster
         // If student's grade >= threshold, add them to results
-        for(var student : roster){
-            if (student.getGrade() >= threshold){
+        for (var student : roster) {
+            if (student.getGrade() >= threshold) {
                 results.add(student);
             }
         }
@@ -205,17 +205,15 @@ public class RosterManager {
      *
      * @param id       The student ID to update
      * @param newGrade The new grade to assign
-     * @return true if student was found and updated, false otherwise
-     * <p>
-     * HINT: Use findStudentById() to get the student
-     * HINT: If found, use setGrade() on the student object
-     * HINT: The change will automatically reflect in the list!
      */
     public boolean updateStudentGrade(int id, double newGrade) {
         var student = findStudentById(id);
-        if (student == null) return false;
-        student.setGrade(newGrade);
-        return true;
+        if (student == null) {
+            return false;
+        } else {
+            student.setGrade(newGrade);
+            return true;
+        }
     }
 
 
@@ -233,18 +231,14 @@ public class RosterManager {
      * HINT: Use roster.remove(object) to remove it
      */
     public boolean removeStudent(int id) {
-        // TODO: Find the student by ID
+        var student = findStudentById(id);
 
-        // TODO: If student is null, return false
-
-        // TODO: Remove the student from the roster
-
-        // TODO: Return true to indicate success
-
-        // YOUR CODE HERE:
-
-
-        return false; // Replace this with your implementation
+        if (student == null) {
+            return false;
+        } else {
+            roster.remove(student);
+            return true;
+        }
     }
 
 
@@ -260,17 +254,13 @@ public class RosterManager {
      * HINT: Use student.isPassing() method
      */
     public int countPassingStudents() {
-        // TODO: Initialize a counter to 0
-
-        // TODO: Loop through roster
-        // If student.isPassing() is true, increment counter
-
-        // TODO: Return the counter
-
-        // YOUR CODE HERE:
-
-
-        return 0; // Replace this with your implementation
+        var counter = 0;
+        for (var student: roster){
+            if (student.isPassing() == true){
+                counter++;
+            }
+        }
+        return counter;
     }
 
 
